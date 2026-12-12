@@ -1,0 +1,10 @@
+Variable,Skewness,Distribution
+budget,2.2197860255892885,Strong right skew
+revenue,3.877348975256211,Strong right skew
+runtime,1.8239791666426508,Strong right skew
+popularity,9.721415886274542,Strong right skew
+vote_average,-0.7024713603592848,Moderate or approximately symmetric
+vote_count,3.824068535476413,Strong right skew
+genre_count,0.4144734587155745,Moderate or approximately symmetric
+profit,4.2211572714681,Strong right skew
+roi,49.72757907960797,Strong right skew

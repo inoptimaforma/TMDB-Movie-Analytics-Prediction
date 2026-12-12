@@ -1,0 +1,73 @@
+
+TMDB MOVIE ANALYTICS
+EXPLORATORY DATA ANALYSIS FINDINGS
+
+1. Dataset Overview
+
+Total movies: 4,803
+Unique genres: 20
+Movies with financial data: 3,211
+Financial coverage: 66.85%
+
+2. Financial Analysis
+
+Average budget: $40,863,033.81
+Median budget: $25,000,000.00
+Average revenue: $121,916,489.09
+Median revenue: $55,987,321.00
+
+3. Correlation Analysis
+
+Budget-revenue correlation: 0.7046
+Rating-revenue correlation: 0.1891
+Runtime-revenue correlation: 0.2320
+
+4. Genre Analysis
+
+Highest average revenue genre:
+Animation
+
+Average revenue:
+$281,916,468.65
+
+Highest observed median estimated ROI genre (descriptive, not a significance test):
+Music
+
+Median estimated ROI:
+212.30%
+
+5. Release Month Analysis
+
+Highest average revenue month:
+Jun
+
+6. Financial Performance
+
+Movies with revenue above budget:
+75.71%
+
+7. Machine Learning Preparation
+
+Target: Revenue
+Observations: 3,211
+Predictor variables: 25
+
+8. Limitations
+
+- The TMDB dataset is not representative of every movie.
+- Financial values below $1,000 are treated as missing for analysis; threshold is heuristic.
+- Financial analysis excludes incomplete financial records.
+- This exclusion may introduce selection bias.
+- Revenue minus budget is only a proxy for profit.
+- Estimated ROI does not represent actual investor returns.
+- Financial values are not adjusted for inflation.
+- Movies can belong to multiple genres.
+- Genre-level observations are therefore not independent.
+- Genre comparisons require at least 20 financial records.
+- Annual comparisons require at least 10 financial records.
+- Budget category thresholds are analytical choices.
+- Correlation strength categories are heuristic.
+- Correlation does not imply causation.
+- Post-release variables are excluded from predictive features.
+- Full-dataset EDA is descriptive, not independent model validation.
+- Model preprocessing must be fitted on training data only.

@@ -1,0 +1,7 @@
+Metric,Training Set,Testing Set
+Observations,2568.0,643.0
+Mean Revenue,118494640.15693146,135582598.05909798
+Median Revenue,55076861.5,60000000.0
+Standard Deviation,174928077.5507727,226989239.00515294
+Minimum Revenue,3330.0,10000.0
+Maximum Revenue,1519557910.0,2787965087.0

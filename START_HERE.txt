@@ -1,0 +1,20 @@
+REVISED PROJECT — Windows
+
+1. Extract the ZIP into a NEW folder. Keep your original project as backup.
+2. Close DBeaver and any running Streamlit instance.
+3. Use Python 3.13. Double-click REBUILD_WINDOWS.bat.
+   It installs requirements, runs all five notebooks, generates current
+   database, charts, models, README results and reports/final_report.pdf,
+   then opens the Streamlit server. Do not close the terminal while using it.
+4. If Python is not recognized, open CMD in this folder and use your Python
+   executable with -m pip install -r requirements.txt, then rebuild.py,
+   then -m streamlit run app.py.
+5. Review the generated report and fill in your name before submission.
+
+Verification status: source Python syntax and notebook structure checked;
+notebooks 01 and 02 code executed with both raw CSVs (3,211 financial records).
+DuckDB and Streamlit were unavailable in the editing environment, and network
+installation failed. Notebooks 03–05, the report generator and dashboard have
+not been run end-to-end in this revised package. Old generated outputs were
+removed to prevent mixing incompatible data and models. Run the rebuild before
+submitting or uploading. If an error occurs, send the terminal output.

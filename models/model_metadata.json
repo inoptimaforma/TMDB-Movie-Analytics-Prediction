@@ -1,0 +1,99 @@
+{
+    "project_name": "TMDB Movie Analytics",
+    "task": "Movie Revenue Prediction",
+    "task_type": "Regression",
+    "selected_model": "Tuned Random Forest",
+    "selection_metric": "Cross-validation RMSE",
+    "target": "revenue",
+    "currency": "USD",
+    "features": [
+        "budget",
+        "runtime",
+        "release_year",
+        "release_month",
+        "genre_count",
+        "genre_adventure",
+        "genre_fantasy",
+        "genre_animation",
+        "genre_drama",
+        "genre_horror",
+        "genre_action",
+        "genre_comedy",
+        "genre_history",
+        "genre_western",
+        "genre_thriller",
+        "genre_crime",
+        "genre_documentary",
+        "genre_science_fiction",
+        "genre_mystery",
+        "genre_music",
+        "genre_romance",
+        "genre_family",
+        "genre_war",
+        "genre_foreign",
+        "genre_tv_movie"
+    ],
+    "number_of_features": 25,
+    "total_records": 3211,
+    "training_records": 2568,
+    "testing_records": 643,
+    "random_state": 42,
+    "cross_validation_folds": 5,
+    "training_feature_ranges": {
+        "budget": {
+            "min": 7000.0,
+            "max": 300000000.0
+        },
+        "runtime": {
+            "min": 42.0,
+            "max": 338.0
+        },
+        "release_year": {
+            "min": 1916.0,
+            "max": 2016.0
+        },
+        "release_month": {
+            "min": 1.0,
+            "max": 12.0
+        }
+    },
+    "test_metrics": {
+        "MAE": 81895625.29660748,
+        "RMSE": 156656466.75076506,
+        "R2": 0.5229520196897398,
+        "RMSE_improvement_percentage": 31.126527776204128
+    },
+    "library_versions": {
+        "pandas": "2.2.3",
+        "numpy": "2.2.3",
+        "scikit_learn": "1.6.1",
+        "joblib": "1.4.2"
+    },
+    "supported_genres": [
+        "genre_adventure",
+        "genre_fantasy",
+        "genre_animation",
+        "genre_drama",
+        "genre_horror",
+        "genre_action",
+        "genre_comedy",
+        "genre_history",
+        "genre_western",
+        "genre_thriller",
+        "genre_crime",
+        "genre_documentary",
+        "genre_science_fiction",
+        "genre_mystery",
+        "genre_music",
+        "genre_romance",
+        "genre_family",
+        "genre_war"
+    ],
+    "uncertainty": {
+        "Comparison": "Linear minus selected RMSE",
+        "Lower 95%": -4113222.170423485,
+        "Upper 95%": 13384116.198599959,
+        "Median actual revenue": 60000000.0,
+        "Median absolute error": 40746283.48872127
+    }
+}

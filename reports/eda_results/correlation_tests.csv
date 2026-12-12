@@ -1,0 +1,8 @@
+Feature,Sample Size,Pearson r,Pearson p-value,Spearman rho,Spearman p-value,Pearson Significant,Spearman Significant,Pearson Strength,Direction
+budget,3211,0.7046254051397385,underflow (below numerical precision),0.6749079520300314,underflow (below numerical precision),True,True,Strong,Positive
+runtime,3211,0.23195979632457026,1.7444446e-40,0.22477665772554242,4.6465258e-38,True,True,Weak,Positive
+vote_average,3209,0.18907893299969128,3.2819208e-27,0.12571494085590157,8.8629904e-13,True,True,Very weak,Positive
+popularity,3211,0.6014097461504345,3.4559851e-315,0.7009200367813603,underflow (below numerical precision),True,True,Strong,Positive
+vote_count,3211,0.755726504061931,underflow (below numerical precision),0.7457351798336765,underflow (below numerical precision),True,True,Strong,Positive
+release_year,3211,0.1467945556448002,6.2558265e-17,0.13499149001839483,1.5712521e-14,True,True,Very weak,Positive
+genre_count,3211,0.1683451429708036,7.6678319e-22,0.1768051673339827,5.8423515e-24,True,True,Very weak,Positive

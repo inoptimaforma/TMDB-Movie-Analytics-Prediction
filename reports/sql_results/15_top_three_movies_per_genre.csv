@@ -1,0 +1,58 @@
+genre_name,revenue_rank,title,revenue
+Action,1,Avatar,2787965087
+Action,2,The Avengers,1519557910
+Action,3,Jurassic World,1513528810
+Adventure,1,Avatar,2787965087
+Adventure,2,The Avengers,1519557910
+Adventure,3,Jurassic World,1513528810
+Animation,1,Frozen,1274219009
+Animation,2,Minions,1156730962
+Animation,3,Toy Story 3,1066969703
+Comedy,1,Minions,1156730962
+Comedy,2,Toy Story 3,1066969703
+Comedy,3,Despicable Me 2,970761885
+Crime,1,The Dark Knight Rises,1084939099
+Crime,2,The Dark Knight,1004558444
+Crime,3,Spectre,880674609
+Documentary,1,March of the Penguins,127392239
+Documentary,2,Fahrenheit 9/11,119114517
+Documentary,3,Jackass 3D,117224271
+Drama,1,Titanic,1845034188
+Drama,2,The Dark Knight Rises,1084939099
+Drama,3,The Dark Knight,1004558444
+Family,1,Frozen,1274219009
+Family,2,Minions,1156730962
+Family,3,Toy Story 3,1066969703
+Fantasy,1,Avatar,2787965087
+Fantasy,2,The Lord of the Rings: The Return of the King,1118888979
+Fantasy,3,Pirates of the Caribbean: Dead Man's Chest,1065659812
+Foreign,1,Roadside Romeo,1100000
+Foreign,2,Fiza,623791
+Foreign,3,Opal Dream,140666
+History,1,Saving Private Ryan,481840909
+History,2,The Last Samurai,456758981
+History,3,Pearl Harbor,449220945
+Horror,1,I Am Legend,585349010
+Horror,2,World War Z,531865000
+Horror,3,Jaws,470654000
+Music,1,Alvin and the Chipmunks: The Squeakquel,443140005
+Music,2,Les Misérables,441809770
+Music,3,The Bodyguard,411006740
+Mystery,1,Harry Potter and the Order of the Phoenix,938212738
+Mystery,2,Inception,825532764
+Mystery,3,The Da Vinci Code,767820459
+Romance,1,Titanic,1845034188
+Romance,2,The Twilight Saga: Breaking Dawn - Part 2,829000000
+Romance,3,Maleficent,758539785
+Science Fiction,1,Avatar,2787965087
+Science Fiction,2,The Avengers,1519557910
+Science Fiction,3,Jurassic World,1513528810
+Thriller,1,Titanic,1845034188
+Thriller,2,Jurassic World,1513528810
+Thriller,3,Skyfall,1108561013
+War,1,American Sniper,542307423
+War,2,Troy,497409852
+War,3,Saving Private Ryan,481840909
+Western,1,The Revenant,532950503
+Western,2,Django Unchained,425368238
+Western,3,Dances with Wolves,424208848

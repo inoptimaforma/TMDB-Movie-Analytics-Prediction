@@ -1,0 +1,9 @@
+Metric,Value
+Database engine,DuckDB
+Database tables,3
+Movies,4803
+Genres,20
+Movie-genre relationships,12160
+SQL queries,17
+Invalid movie references,0
+Invalid genre references,0

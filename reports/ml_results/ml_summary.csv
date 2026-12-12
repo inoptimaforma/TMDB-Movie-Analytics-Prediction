@@ -1,0 +1,19 @@
+Metric,Value
+Data Mining Task,Regression
+Target Variable,revenue
+Total Records,3211
+Training Records,2568
+Testing Records,643
+Number of Features,25
+Baseline Model,Dummy Regressor
+Selected Model,Tuned Random Forest
+Selection Metric,Cross-validation RMSE
+Baseline MAE,124566244.08815219
+Baseline RMSE,227455450.83269382
+Selected Model MAE,81895625.29660748
+Selected Model RMSE,156656466.75076506
+Selected Model R2,0.5229520196897398
+MAE Improvement (%),34.25536276212026
+RMSE Improvement (%),31.126527776204128
+Most Important Feature,budget
+Cross-Validation Folds,5
