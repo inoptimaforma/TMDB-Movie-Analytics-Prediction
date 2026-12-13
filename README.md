@@ -1,5 +1,11 @@
 # TMDB Movie Analytics & Revenue Prediction
 
+## Live Dashboard
+
+The interactive dashboard is publicly available on Streamlit Community Cloud.
+
+[Open the Live Dashboard](https://tmdb-movie-analytics-predictiongit-dhjp9nttdv2hgpvorxj9gm.streamlit.app/)
+
 ## 1. Project Overview
 
 This project is an end-to-end data mining and storage
