@@ -6,7 +6,7 @@
 
 **Course:** Introduction to Data Mining and Storage
 
-**Project Type:** Individual Final Project
+**Project Type:** Final Project
 
 **AI Tool:** OpenAI ChatGPT
 
