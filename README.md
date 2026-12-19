@@ -1,46 +1,29 @@
 # TMDB Movie Analytics & Revenue Prediction
 
-## Live Dashboard
+**Course:** Introduction to Data Mining and Storage
 
-The interactive dashboard is publicly available on Streamlit Community Cloud.
+**Project Type:** Team Final Project
+
+**Team Size:** 2 students
+
+## Live Dashboard
 
 [Open the Live Dashboard](https://tmdb-movie-analytics-predictiongit-dhjp9nttdv2hgpvorxj9gm.streamlit.app/)
 
 ## 1. Project Overview
 
-This project is an end-to-end data mining and storage
-system developed for the course Introduction to Data
-Mining and Storage.
+Our team developed an end-to-end data mining and
+storage system using historical movie data.
 
-The project explores historical movie data, investigates
-relationships between movie characteristics and financial
-performance, and develops machine learning models to
-predict movie revenue.
+The project includes data cleaning, database storage,
+SQL analysis, exploratory data analysis, machine
+learning, and an interactive dashboard.
 
-The final product is an interactive Streamlit dashboard
-that combines database records, exploratory data analysis,
-financial statistics and machine learning predictions.
+Our main objective is to analyze movie characteristics
+and financial performance and predict movie revenue
+using regression models.
 
-## 2. Project Objectives
-
-- Collect and investigate real-world movie data.
-- Clean and transform raw data using Python and pandas.
-- Design a relational database using DuckDB.
-- Perform SQL-based data analysis.
-- Explore movie characteristics and financial trends.
-- Develop regression models for revenue prediction.
-- Compare machine learning models against a baseline.
-- Present the results through an interactive dashboard.
-
-## 3. Research Questions
-
-1. What is the relationship between movie budget and revenue?
-2. How does financial performance differ across movie genres?
-3. How are audience ratings associated with movie revenue?
-4. Can machine learning models predict movie revenue more
-   accurately than a simple baseline model?
-
-## 4. Dataset
+## 2. Dataset
 
 **Dataset:** TMDB 5000 Movie Dataset
 
@@ -56,65 +39,29 @@ The original dataset contains two CSV files:
 | tmdb_5000_credits.csv | 4,803 | 4 |
 
 The movies dataset contains information about budgets,
-revenue, genres, release dates, ratings and other movie
-characteristics.
+revenue, genres, release dates, ratings, and other
+movie characteristics.
 
-The credits dataset contains information about movie
-cast and crew.
+The credits dataset contains information about
+movie cast and crew.
 
-The two datasets are connected through movie identifiers.
+The datasets are connected through movie identifiers.
 
-## 5. Technologies
+## 3. Technologies
 
-| Technology | Purpose |
-|---|---|
-| Python | Main programming language |
-| pandas | Data cleaning and transformation |
-| NumPy | Numerical operations |
-| DuckDB | Relational database |
-| SQL | Database queries and analysis |
-| DBeaver | Database inspection |
-| Matplotlib | Data visualization |
-| Seaborn | Statistical visualization |
-| SciPy | Statistical analysis |
-| Scikit-learn | Machine learning |
-| Joblib | Model serialization |
-| Plotly | Interactive visualization |
-| Streamlit | Dashboard development |
-| Jupyter Notebook | Development environment |
+- Python
+- pandas and NumPy
+- DuckDB and SQL
+- DBeaver
+- Matplotlib and Seaborn
+- SciPy
+- Scikit-learn
+- Joblib
+- Plotly
+- Streamlit
+- Jupyter Notebook
 
-## 6. Project Architecture
-
-```text
-Raw CSV Files
-      |
-      v
-Data Exploration
-      |
-      v
-Data Cleaning and Feature Engineering
-      |
-      v
-Processed Data
-      |
-      v
-DuckDB Database
-      |
-      +-------------------+
-      |                   |
-      v                   v
-SQL Analysis       Exploratory Analysis
-      |                   |
-      +-------------------+
-                |
-                v
-        Machine Learning
-                |
-                v
-        Streamlit Dashboard
-```
-
-## 7. Project Structure
+## 4. Project Structure
 
 ```text
 TMDB-Movie-Analytics-Prediction/
@@ -144,7 +91,7 @@ TMDB-Movie-Analytics-Prediction/
 |   |-- eda_results/
 |   |-- ml_results/
 |   |-- schema.png
-|   |-- final_report.pdf  
+|   |-- final_report.pdf
 |
 |-- sql/
 |   |-- schema.sql
@@ -161,90 +108,88 @@ TMDB-Movie-Analytics-Prediction/
 |-- .gitattributes
 ```
 
-## 8. Data Cleaning
+## 5. Data Cleaning
 
-The following data preparation operations were performed:
+We used Python and pandas to prepare the original
+datasets for database storage and analysis.
+
+The main data cleaning operations included:
 
 - Inspection of dataset dimensions and data types.
 - Identification of missing values.
 - Duplicate record and identifier validation.
-- Conversion of numeric columns.
+- Conversion of numeric columns and release dates.
 - Treatment of invalid financial and runtime values.
-- Conversion of release dates.
-- Extraction of release year and release month.
 - Parsing of JSON-formatted columns.
-- Extraction of genres, directors and cast information.
+- Extraction of genres, directors, and cast information.
 - Merging movie and credits datasets.
 - Feature engineering.
 - Validation of primary and foreign keys.
 - Export of cleaned datasets.
 
 Zero budget and revenue values were treated as missing
-financial information rather than confirmed zero-dollar
-budgets or revenue.
+financial information.
 
-Financial values below USD 1,000 are flagged and treated as missing for analysis, not asserted to be errors. All movies and raw files are retained. Threshold sensitivity is exported for USD 1, 1,000 and 10,000. Legitimate large outliers are retained.
+Financial values below USD 1,000 were flagged and
+treated as missing for financial analysis. This threshold
+is an analytical assumption rather than confirmation
+that these values are incorrect.
 
-## 9. Database Design
+The original data was retained.
 
-The project uses DuckDB as its relational database.
+## 6. Database Design
 
-The database contains three tables. Multivalued text and derived financial fields are intentionally denormalized for analytical convenience.
+Our project uses DuckDB as its relational database.
 
-### movies
+The database contains three related tables:
 
-Stores movie characteristics, financial information,
-release dates, ratings and extracted metadata.
+| Table | Description | Primary Key |
+|---|---|---|
+| movies | Movie characteristics and financial information | movie_id |
+| genres | Unique genre identifiers and names | genre_id |
+| movie_genres | Relationships between movies and genres | movie_id, genre_id |
 
-Primary key: movie_id
+The movie_genres table contains two foreign keys:
 
-### genres
+- movie_id references movies.movie_id.
+- genre_id references genres.genre_id.
 
-Stores unique genre identifiers and genre names.
-
-Primary key: genre_id
-
-### movie_genres
-
-Represents the many-to-many relationship between
-movies and genres.
-
-Composite primary key: movie_id, genre_id
-
-Foreign keys:
-
-- movie_id references movies.movie_id
-- genre_id references genres.genre_id
-
-### Entity Relationship Diagram
+### Database Schema
 
 ![Database Schema](reports/schema.png)
 
-The database structure is defined in:
+### SQL Files
 
-- sql/schema.sql
-- sql/queries.sql
+- [Database Schema](sql/schema.sql)
+- [SQL Queries](sql/queries.sql)
 
-## 10. Exploratory Data Analysis
+## 7. Exploratory Data Analysis
 
-The exploratory analysis investigates:
+We performed exploratory data analysis to investigate:
 
 - Movie release trends.
 - Budget and revenue distributions.
 - Rating distributions.
 - Genre frequency.
 - Financial performance by genre.
-- Budget categories.
-- Revenue above budget rates.
+- Budget and revenue relationships.
 - Estimated return on investment.
-- Pearson and Spearman correlations.
-- Relationships between movie characteristics and revenue.
+- Correlations between movie characteristics.
 
-Visualizations are available in reports/figures/.
+The dataset contains 4,803 movies and 20 unique genres.
 
-## 11. Machine Learning
+A total of 3,211 movies have eligible financial data,
+representing 66.85% of the dataset.
 
-### Mining Task
+The observed budget-revenue correlation is 0.7046,
+indicating a positive relationship between production
+budget and movie revenue.
+
+The visualizations are available in `reports/figures/`.
+
+## 8. Machine Learning
+
+### Data Mining Task
 
 Supervised learning: Regression.
 
@@ -254,105 +199,104 @@ Movie revenue in USD.
 
 ### Input Features
 
-- Production budget
-- Runtime
-- Release year
-- Release month
-- Genre count
-- Encoded movie genres
+The candidate features include:
 
-Post-release ratings, popularity and vote counts were
-excluded from the predictive features.
+- Production budget.
+- Runtime.
+- Release year.
+- Release month.
+- Genre count.
+- Encoded movie genres.
 
-Profit and ROI were also excluded because they directly
-depend on the target variable.
+Feature selection differs between model pipelines.
+
+Post-release ratings, popularity, vote counts, profit,
+and ROI were excluded from predictive features to
+reduce data leakage.
 
 ### Models
 
-1. Dummy Regressor — baseline model.
+We evaluated the following regression models:
+
+1. Dummy Regressor (Baseline).
 2. Linear Regression.
-3. Random Forest Regressor.
-4. Tuned Random Forest Regressor.
-5. Budget-Only Linear Regression.
+3. Budget-Only Linear Regression.
+4. Random Forest Regressor.
+5. Tuned Random Forest Regressor.
 
 ### Evaluation Strategy
 
-- Training and testing split: 80/20.
+- Training observations: 2,568.
+- Testing observations: 643.
+- Training/testing split: 80/20.
 - Random state: 42.
 - Cross-validation: 5 folds.
 - Hyperparameter tuning: GridSearchCV.
-- Model selection based on training cross-validation RMSE.
+- Model selection based on cross-validation RMSE.
 - Final evaluation using held-out test data.
 
-### Evaluation metrics
+### Evaluation Metrics
 
-MAE, RMSE and R² are generated by notebook 05. The current results section is appended automatically after rebuilding. A paired bootstrap compares linear and selected model errors; it does not establish universal superiority.
+- MAE: Mean Absolute Error.
+- RMSE: Root Mean Squared Error.
+- R²: Coefficient of Determination.
 
-## 12. Interactive Dashboard
+## 9. Interactive Dashboard
 
-The Streamlit application contains six pages.
+Our Streamlit dashboard contains six pages:
 
-### Overview
+| Page | Description |
+|---|---|
+| Overview | Dataset statistics and movie trends |
+| Movie Explorer | Movie search, filtering, and individual movie information |
+| Genre Analysis | Comparison of movie genres |
+| Financial Analysis | Budget, revenue, and financial relationships |
+| Revenue Prediction | Interactive movie revenue prediction |
+| Model Evaluation | Model comparison and evaluation metrics |
 
-Dataset statistics, movie release trends, genre
-distribution and financial performance.
+The dashboard presents the results of our data
+analysis and machine learning models.
 
-### Movie Explorer
+## 10. Installation and Usage
 
-Movie search, filtering, sorting and individual
-movie information.
+### Step 1: Clone the Repository
 
-### Genre Analysis
+```bash
+git clone https://github.com/inoptimaforma/TMDB-Movie-Analytics-Prediction.git
+```
 
-Comparison of genres by revenue, budget, ratings
-and estimated ROI.
+```bash
+cd TMDB-Movie-Analytics-Prediction
+```
 
-### Financial Analysis
+### Step 2: Install Dependencies
 
-Budget and revenue relationships, financial categories,
-annual trends and correlation analysis.
-
-### Revenue Prediction
-
-Interactive revenue estimation using the selected
-machine learning model.
-
-### Model Evaluation
-
-Model comparison, evaluation metrics, cross-validation,
-residual analysis and feature importance.
-
-## 13. Installation
-
-Open a terminal in the project directory. Use Python 3.13. The project includes a generated database and trained model files. Rebuild the project if the data or notebooks are modified.
-Install the required dependencies:
+Use Python 3.13.
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-## 14. Running the Dashboard
+### Step 3: Run the Dashboard
 
 Make sure the DuckDB database and trained model files
 are available.
-
-Disconnect DBeaver from the database before launching
-the application if a database lock occurs.
-
-Run:
 
 ```bash
 python -m streamlit run app.py
 ```
 
-Open the application in a browser:
+Open the following address in a browser:
 
 http://localhost:8501
 
-## 15. Reproducing the Project
+If a database lock occurs, disconnect DBeaver
+before launching the application.
+
+## 11. Reproducing the Project
 
 Download the original dataset from Kaggle and place
-both CSV files in data/raw/.
+both CSV files in `data/raw/`.
 
 Open Jupyter Notebook:
 
@@ -368,47 +312,37 @@ Execute the notebooks in the following order:
 4. 04_eda.ipynb
 5. 05_machine_learning.ipynb
 
-Paths are detected automatically from the project directory. Use Python 3.13 and run `python rebuild.py` to execute all notebooks and generate the report automatically.
+Alternatively, the project can be rebuilt using:
 
-After running the notebooks, launch app.py using
-Streamlit.
+```bash
+python rebuild.py
+```
 
-## 16. Limitations
+After rebuilding, launch the Streamlit dashboard.
 
-- The dataset represents a historical selection of movies
-  rather than the entire global movie industry.
-- Missing financial records reduce the available training
-  dataset and may introduce selection bias.
-- Revenue and budget are not adjusted for inflation.
+## 12. Limitations
+
+- The dataset represents a historical selection of movies.
+- Missing financial information may introduce selection bias.
+- Financial values are not adjusted for inflation.
 - Marketing and distribution costs are unavailable.
-- Revenue minus budget is only a profit proxy.
-- Movies can belong to multiple genres.
-- Statistical correlation does not establish causation.
-- Random train-test splitting does not establish future
+- Revenue minus budget is only a proxy for profit.
+- Correlation does not imply causation.
+- A random train-test split does not establish future
   forecasting accuracy.
-- Predictions outside the training data range may be
-  unreliable.
-- Machine learning predictions are estimates rather
-  than guaranteed financial outcomes.
+- Model predictions are estimates rather than guaranteed
+  financial outcomes.
 
-## 17. AI Usage
+## 13. AI Usage
 
-AI tools were used to assist with project planning,
-code development, debugging and documentation.
+Our team used AI tools for technical assistance,
+code suggestions, clarification, and debugging.
 
-AI-generated suggestions and identified issues are
-documented in AI_LOG.md.
-
-## 18. Course Information
-
-Course: Introduction to Data Mining and Storage
-
-Project type: Team Final Project
-
-Dataset: TMDB 5000 Movie Dataset
+Examples of AI usage, identified errors, and
+corrections are documented in [AI_LOG.md](AI_LOG.md).
 
 <!-- CURRENT RESULTS -->
-## Current results
+## Current Results
 
 | Model | MAE (USD) | RMSE (USD) | R² |
 |---|---:|---:|---:|
@@ -418,197 +352,15 @@ Dataset: TMDB 5000 Movie Dataset
 | Budget-Only Linear Regression | 84,398,544.65 | 165,165,346.37 | 0.4697 |
 | Tuned Random Forest | 81,895,625.30 | 156,656,466.75 | 0.5230 |
 
-Selected by training CV: Tuned Random Forest
+The Tuned Random Forest was selected based on
+training cross-validation RMSE.
 
-```text
+Compared with the baseline, the selected model
+achieved:
 
-TMDB MOVIE ANALYTICS
-EXPLORATORY DATA ANALYSIS FINDINGS
+- MAE improvement: 34.26%.
+- RMSE improvement: 31.13%.
+- R²: 0.5230.
 
-1. Dataset Overview
-
-Total movies: 4,803
-Unique genres: 20
-Movies with financial data: 3,211
-Financial coverage: 66.85%
-
-2. Financial Analysis
-
-Average budget: $40,863,033.81
-Median budget: $25,000,000.00
-Average revenue: $121,916,489.09
-Median revenue: $55,987,321.00
-
-3. Correlation Analysis
-
-Budget-revenue correlation: 0.7046
-Rating-revenue correlation: 0.1891
-Runtime-revenue correlation: 0.2320
-
-4. Genre Analysis
-
-Highest average revenue genre:
-Animation
-
-Average revenue:
-$281,916,468.65
-
-Highest observed median estimated ROI genre (descriptive, not a significance test):
-Music
-
-Median estimated ROI:
-212.30%
-
-5. Release Month Analysis
-
-Highest average revenue month:
-Jun
-
-6. Financial Performance
-
-Movies with revenue above budget:
-75.71%
-
-7. Machine Learning Preparation
-
-Target: Revenue
-Observations: 3,211
-Predictor variables: 25
-
-8. Limitations
-
-- The TMDB dataset is not representative of every movie.
-- Financial values below $1,000 are treated as missing for analysis; threshold is heuristic.
-- Financial analysis excludes incomplete financial records.
-- This exclusion may introduce selection bias.
-- Revenue minus budget is only a proxy for profit.
-- Estimated ROI does not represent actual investor returns.
-- Financial values are not adjusted for inflation.
-- Movies can belong to multiple genres.
-- Genre-level observations are therefore not independent.
-- Genre comparisons require at least 20 financial records.
-- Annual comparisons require at least 10 financial records.
-- Budget category thresholds are analytical choices.
-- Correlation strength categories are heuristic.
-- Correlation does not imply causation.
-- Post-release variables are excluded from predictive features.
-- Full-dataset EDA is descriptive, not independent model validation.
-- Model preprocessing must be fitted on training data only.
-
-
-TMDB MOVIE ANALYTICS
-MACHINE LEARNING FINDINGS
-
-1. DATA MINING TASK
-
-Task: Regression
-Objective: Predict movie revenue.
-Target variable: Revenue in USD.
-
-2. DATASET
-
-Total observations: 3,211
-Training observations: 2,568
-Testing observations: 643
-Predictor variables: 25
-
-3. MODELS
-
-- Dummy Regressor (Baseline)
-- Linear Regression
-- Budget-Only Linear Regression
-- Random Forest Regressor
-- Tuned Random Forest Regressor
-
-4. VALIDATION STRATEGY
-
-Training/testing split: 80/20
-Random state: 42
-Cross-validation: 5 folds
-
-Preprocessing and hyperparameter tuning were
-performed using training data only.
-
-Model selection was based on cross-validation RMSE.
-
-5. BASELINE PERFORMANCE
-
-MAE: $124,566,244.09
-RMSE: $227,455,450.83
-
-6. SELECTED MODEL PERFORMANCE
-
-Model: Tuned Random Forest
-
-MAE: $81,895,625.30
-RMSE: $156,656,466.75
-R-squared: 0.5230
-
-7. IMPROVEMENT OVER BASELINE
-
-MAE improvement:
-34.26%
-
-RMSE improvement:
-31.13%
-
-The selected model achieved lower test RMSE than the baseline.
-
-8. FEATURE IMPORTANCE
-
-Most important feature according to permutation importance:
-budget
-
-Feature importance represents predictive contribution,
-not a causal effect.
-
-9. LIMITATIONS
-
-- The dataset is historical and is not representative
-  of every movie.
-
-- Movies with missing or below-$1,000 budgets and revenues
-  were excluded from the regression dataset.
-
-- This exclusion may introduce selection bias.
-
-- Financial values are not adjusted for inflation.
-
-- Marketing expenses and distribution costs
-  are not available.
-
-- Post-release variables were excluded to reduce
-  data leakage.
-
-- Movie revenue is affected by factors not included
-  in the dataset.
-
-- Predictions may be inaccurate for extreme movies.
-
-- A random train/test split does not establish
-  performance on future movie releases.
-
-- Cross-validation tuning scores may be optimistic
-  because the best configuration was selected from
-  multiple candidates.
-
-- The test set was used after model selection.
-
-- The model produces estimates rather than
-  guaranteed financial outcomes.
-
-- The model has not been validated on contemporary
-  movie releases.
-
-Paired bootstrap RMSE difference (linear minus selected): [-4,113,222, 13,384,116] USD. This is conditional on the fitted models and held-out sample; it does not establish general superiority.
-
-10. DEPLOYMENT
-
-The selected model and its preprocessing pipeline
-were saved for integration into a Streamlit application.
-
-Saved model: revenue_model.pkl
-Saved features: feature_columns.pkl
-Saved metadata: model_metadata.json
-
-```
+The selected model achieved lower prediction errors
+than the baseline on the held-out test dataset.
