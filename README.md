@@ -352,15 +352,10 @@ corrections are documented in [AI_LOG.md](AI_LOG.md).
 | Budget-Only Linear Regression | 84,398,544.65 | 165,165,346.37 | 0.4697 |
 | Tuned Random Forest | 81,895,625.30 | 156,656,466.75 | 0.5230 |
 
-The Tuned Random Forest was selected based on
-training cross-validation RMSE.
+The Tuned Random Forest was selected based on training cross-validation RMSE.
 
-Compared with the baseline, the selected model
-achieved:
+Compared with the baseline, the selected model achieved:
 
 - MAE improvement: 34.26%.
 - RMSE improvement: 31.13%.
 - R²: 0.5230.
-
-The selected model achieved lower prediction errors
-than the baseline on the held-out test dataset.
